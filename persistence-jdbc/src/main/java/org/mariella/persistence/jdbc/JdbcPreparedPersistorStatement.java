@@ -45,7 +45,7 @@ public class JdbcPreparedPersistorStatement extends AbstractPreparedPersistorSta
                 logger.debug("execute with callback: " + statement.getSqlDebugString(row));
             ParameterValues parameterValues = new JdbcParameterValues(preparedStatement);
             statement.setParameters(parameterValues, row);
-            preparedStatement.executeQuery();
+            preparedStatement.execute();
 
             try (ResultSet rs = preparedStatement.getGeneratedKeys()) {
                 rs.next();

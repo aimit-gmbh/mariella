@@ -14,9 +14,20 @@ import java.sql.Timestamp;
 )
 public class Resource extends Entity {
     private String name;
+    private String type;
     private Timestamp lastModified;
     private Folder parent;
     private TrackedList<Resource> children = new TrackedList<>(propertyChangeSupport, "children");
+
+
+    @Column(name = "TYPE", insertable = false, updatable = false)
+    public String getType() {
+        return type;
+    }
+
+    public void setType(String name) {
+        propertyChangeSupport.firePropertyChange("type", this.type, this.type = name);
+    }
 
     @Column(name = "NAME")
     public String getName() {
@@ -52,3 +63,4 @@ public class Resource extends Entity {
     }
 
 }
+

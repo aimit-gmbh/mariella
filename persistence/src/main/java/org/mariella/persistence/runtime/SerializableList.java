@@ -9,8 +9,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class SerializableList<T> extends AbstractList<T> implements Serializable {
-
-    private transient List<T> list = new ArrayList<>();
+	private static final long serialVersionUID = 1L;
+	
+	private transient List<T> list = new ArrayList<>();
 
     @Override
     public T get(int index) {

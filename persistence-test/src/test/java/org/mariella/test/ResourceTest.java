@@ -81,6 +81,7 @@ class ResourceTest extends AbstractSimpleTest {
         assertEquals(7, file.getSize());
         assertNotNull(file.getParent());
         assertTrue(file.getParent().getChildren().isEmpty());
+        assertEquals("File", file.getType());
 
         // load cluster
         logger.info("loading cluster");

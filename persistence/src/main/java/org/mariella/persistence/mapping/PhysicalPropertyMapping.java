@@ -16,7 +16,7 @@ public abstract class PhysicalPropertyMapping extends PropertyMapping {
     }
 
     @Override
-    protected abstract void persistPrimary(ObjectPersistor<? extends PreparedPersistorStatement> persistor, Object value);
+    protected abstract void persistPrimary(ObjectPersistor<? extends PreparedPersistorStatement> persistor, Object value, boolean update);
 
     @Override
     protected void persistSecondary(ObjectPersistor<? extends PreparedPersistorStatement> persistor, Object value) {

@@ -42,7 +42,7 @@ public class CollectionPropertyMapping extends RelationshipPropertyMapping {
     }
 
     @Override
-    protected void persistPrimary(ObjectPersistor<? extends PreparedPersistorStatement> persistor, Object value) {
+    protected void persistPrimary(ObjectPersistor<? extends PreparedPersistorStatement> persistor, Object value, boolean update) {
     }
 
     @Override

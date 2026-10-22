@@ -47,10 +47,10 @@ public class EmbeddedPropertyMapping extends PhysicalPropertyMapping {
     }
 
     @Override
-    protected void persistPrimary(ObjectPersistor<? extends PreparedPersistorStatement> persistor, Object value) {
+    protected void persistPrimary(ObjectPersistor<? extends PreparedPersistorStatement> persistor, Object value, boolean update) {
         for (PhysicalPropertyMapping pm : embeddedClassMapping.getPhysicalPropertyMappingList()) {
             Object propertyValue = ModifiableAccessor.Singleton.getValue(value, pm.getPropertyDescription());
-            pm.persistPrimary(persistor, propertyValue);
+            pm.persistPrimary(persistor, propertyValue, update);
         }
     }
 

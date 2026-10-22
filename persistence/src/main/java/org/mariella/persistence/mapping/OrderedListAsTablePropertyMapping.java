@@ -44,7 +44,7 @@ public class OrderedListAsTablePropertyMapping extends RelationshipAsOwnedTableP
     }
 
     @Override
-    protected void persistPrimary(ObjectPersistor<? extends PreparedPersistorStatement> persistor, Object value) {
+    protected void persistPrimary(ObjectPersistor<? extends PreparedPersistorStatement> persistor, Object value, boolean update) {
         CollectionModificationInfo cmi = persistor.getModificationInfo()
                 .getCollectionModificationInfo(getPropertyDescription().getPropertyDescriptor().getName());
         if (cmi != null && cmi.hasChanges()) {

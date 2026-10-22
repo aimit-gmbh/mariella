@@ -3,7 +3,9 @@ package org.mariella.persistence.mapping_builder;
 import java.io.Serializable;
 
 public class DatabaseColumnInfo implements Serializable {
-    private String name;
+	private static final long serialVersionUID = 1L;
+	
+	private String name;
     private boolean nullable;
     private int type;
     private int length = -1;

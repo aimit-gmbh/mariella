@@ -21,6 +21,7 @@ public class JoinedCollectionManager {
         this.modificationTracker = modificationTracker;
     }
 
+    @SuppressWarnings("unused")
     public void newObject(ClusterDescription clusterDescription, String pathExpression,
                           ClassDescription effectiveClassDescription, Object object) {
         Map<CollectionPropertyDescription, Collection<Object>> map = joinedCollections.computeIfAbsent(object,

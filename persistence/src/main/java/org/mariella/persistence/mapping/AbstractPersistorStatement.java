@@ -1,9 +1,13 @@
 package org.mariella.persistence.mapping;
 
-import org.mariella.persistence.database.*;
-import org.mariella.persistence.persistor.Row;
-
 import java.util.function.Consumer;
+
+import org.mariella.persistence.database.Column;
+import org.mariella.persistence.database.Converter;
+import org.mariella.persistence.database.Parameter;
+import org.mariella.persistence.database.Schema;
+import org.mariella.persistence.database.Table;
+import org.mariella.persistence.persistor.Row;
 
 public abstract class AbstractPersistorStatement implements PersistorStatement {
 
@@ -23,6 +27,7 @@ public abstract class AbstractPersistorStatement implements PersistorStatement {
     protected abstract String getSqlString(BuildCallback buildCallback);
 
     @Override
+    @SuppressWarnings("unused")
     public String getSqlString() {
         nextParameterIndex = 1;
         return getSqlString((b, column) -> schema.createParameter(nextParameterIndex++).print(b));

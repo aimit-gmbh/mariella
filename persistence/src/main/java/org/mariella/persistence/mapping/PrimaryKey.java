@@ -1,14 +1,16 @@
 package org.mariella.persistence.mapping;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
 import org.mariella.persistence.database.ResultSetReader;
 import org.mariella.persistence.query.SubSelectBuilder;
 import org.mariella.persistence.query.TableReference;
 import org.mariella.persistence.schema.ClassDescription;
-
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
 
 public class PrimaryKey {
     private final ClassMapping classMapping;
@@ -16,12 +18,13 @@ public class PrimaryKey {
 
     private final ColumnMapping[] generatedByDatabaseColumnMappings;
     private final String[] generatedByDatabaseColumnNames;
+    private final Set<ColumnMapping> generatedByDatabaseColumns;
 
     public PrimaryKey(ClassMapping classMapping, ColumnMapping[] columnMappings) {
         super();
         this.classMapping = classMapping;
         this.columnMappings = columnMappings;
-
+        
         List<ColumnMapping> dbGeneratedColumns = new ArrayList<>();
         List<String> dbGeneratedColumnNames = new ArrayList<>();
 
@@ -29,12 +32,13 @@ public class PrimaryKey {
             if (columnMapping.getValueGenerator() != null) {
                 if (columnMapping.getValueGenerator().isGeneratedByDatabase()) {
                     dbGeneratedColumns.add(columnMapping);
-                    dbGeneratedColumnNames.add(columnMapping.getUpdateColumn().name());
+                    dbGeneratedColumnNames.add(columnMapping.getReadColumn().name());
                 }
             }
         }
         generatedByDatabaseColumnMappings = dbGeneratedColumns.toArray(new ColumnMapping[0]);
         generatedByDatabaseColumnNames = dbGeneratedColumnNames.toArray(new String[0]);
+        generatedByDatabaseColumns = new HashSet<>(dbGeneratedColumns);
     }
 
     public ColumnMapping[] getColumnMappings() {
@@ -44,6 +48,10 @@ public class PrimaryKey {
     public ColumnMapping[] getGeneratedByDatabaseColumnMappings() {
         return generatedByDatabaseColumnMappings;
     }
+    
+    public Set<ColumnMapping> getGeneratedByDatabaseColumns() {
+		return generatedByDatabaseColumns;
+	}
 
     public String[] getGeneratedByDatabaseColumnNames() {
         return generatedByDatabaseColumnNames;

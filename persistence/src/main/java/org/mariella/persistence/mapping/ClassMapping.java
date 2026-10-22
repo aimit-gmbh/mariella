@@ -391,7 +391,7 @@ public abstract class ClassMapping extends AbstractClassMapping {
         for (ColumnMapping columnMapping : getPrimaryKey().getColumnMappings()) {
             Object value = ModifiableAccessor.Singleton.getValue(objectPersistor.getModificationInfo().getObject(),
                     columnMapping.getPropertyDescription());
-            columnMapping.persistPrimary(objectPersistor, value);
+            columnMapping.persistPrimary(objectPersistor, value, false);
         }
     }
 }

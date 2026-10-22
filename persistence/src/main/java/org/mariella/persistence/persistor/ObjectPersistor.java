@@ -16,13 +16,15 @@ import java.util.Map;
 public class ObjectPersistor<T extends PreparedPersistorStatement> {
     private final Persistor<T> persistor;
     private final ModificationInfo modificationInfo;
-
+    private final ClassMapping classMapping;
+    
     private final Map<Table, Row> primaryRowMap = new HashMap<>();
     private final List<Row> primaryRows = new ArrayList<>();
-
+    
     public ObjectPersistor(Persistor<T> persistor, ModificationInfo modificationInfo) {
         this.persistor = persistor;
         this.modificationInfo = modificationInfo;
+        this.classMapping = persistor.getSchemaMapping().getClassMapping(modificationInfo.getObject().getClass().getName());
     }
 
     public Persistor<T> getPersistor() {
@@ -34,7 +36,7 @@ public class ObjectPersistor<T extends PreparedPersistorStatement> {
     }
 
     public ClassMapping getClassMapping() {
-        return persistor.getSchemaMapping().getClassMapping(modificationInfo.getObject().getClass().getName());
+        return classMapping; 
     }
 
     public T getBatchInsertStatement(RelationshipAsTablePropertyMapping pm) {
@@ -93,9 +95,18 @@ public class ObjectPersistor<T extends PreparedPersistorStatement> {
         if (modificationInfo.getStatus() == ModificationInfo.Status.New) {
             for (PropertyMapping propertyMapping : getClassMapping().getPropertyMappings()) {
                 if (propertyMapping.isInsertable()) {
+                	boolean insert = true;
                     Object value = ModifiableAccessor.Singleton.getValue(modificationInfo.getObject(),
                             propertyMapping.getPropertyDescription());
-                    propertyMapping.insertPrimary(this, value);
+                    if(propertyMapping instanceof ColumnMapping) {
+                    	ColumnMapping cm = (ColumnMapping)propertyMapping;
+                    	if(value == null && getClassMapping().getPrimaryKey().getGeneratedByDatabaseColumns().contains(cm)) {
+                    		insert = false;
+                    	}
+                    }
+                    if(insert) {
+                    	propertyMapping.insertPrimary(this, value);
+                    }
                 }
             }
         } else if (modificationInfo.getStatus() == ModificationInfo.Status.Modified) {

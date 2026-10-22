@@ -76,6 +76,7 @@ public class ConverterRegistryImpl implements ConverterRegistry {
     }
 
     @Override
+    @SuppressWarnings("unused")
     public void registerConverterFactory(int sqlType, Class<?> propertyType, ConverterFactory converterFactory) {
         Map<Class<?>, ConverterFactory> map = converterFactories.computeIfAbsent(sqlType,
                 k -> new HashMap<>());

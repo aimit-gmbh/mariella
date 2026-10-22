@@ -46,11 +46,11 @@ public abstract class PropertyMapping {
     }
 
     public void insertPrimary(ObjectPersistor<? extends PreparedPersistorStatement> persistor, Object value) {
-        persistPrimary(persistor, value);
+        persistPrimary(persistor, value, true);
     }
 
     public void updatePrimary(ObjectPersistor<? extends PreparedPersistorStatement> persistor, Object value) {
-        persistPrimary(persistor, value);
+        persistPrimary(persistor, value, true);
     }
 
     public void insertSecondary(ObjectPersistor<? extends PreparedPersistorStatement> persistor, Object value) {
@@ -61,7 +61,7 @@ public abstract class PropertyMapping {
         persistSecondary(persistor, value);
     }
 
-    protected abstract void persistPrimary(ObjectPersistor<? extends PreparedPersistorStatement> persistor, Object value);
+    protected abstract void persistPrimary(ObjectPersistor<? extends PreparedPersistorStatement> persistor, Object value, boolean update);
 
     protected abstract void persistSecondary(ObjectPersistor<? extends PreparedPersistorStatement> persistor, Object value);
 

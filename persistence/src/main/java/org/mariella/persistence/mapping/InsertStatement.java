@@ -24,23 +24,29 @@ public class InsertStatement extends AbstractPersistorStatement {
         StringBuilder b = new StringBuilder();
         b.append("INSERT INTO ");
         b.append(table.getQualifiedName());
-        b.append(" (");
-        boolean first = true;
-        for (Column column : columns) {
-            if (first)
-                first = false;
-            else
-                b.append(", ");
-            b.append(column.name());
+        if(!columns.isEmpty()) {
+	        b.append(" (");
+	        boolean first = true;
+	        for (Column column : columns) {
+	            if (first)
+	                first = false;
+	            else
+	                b.append(", ");
+	            b.append(column.name());
+	        }
+	        b.append(")");
         }
-        b.append(") VALUES (");
-        first = true;
-        for (Column column : columns) {
-            if (first)
-                first = false;
-            else
-                b.append(", ");
-            buildCallback.columnValue(b, column);
+        
+        b.append(" VALUES (");
+        if(!columns.isEmpty()) {
+	        boolean first = true;
+	        for (Column column : columns) {
+	            if (first)
+	                first = false;
+	            else
+	                b.append(", ");
+	            buildCallback.columnValue(b, column);
+	        }
         }
         b.append(")");
         return b.toString();

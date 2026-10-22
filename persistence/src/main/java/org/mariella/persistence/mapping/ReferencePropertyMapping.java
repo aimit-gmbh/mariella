@@ -71,7 +71,7 @@ public class ReferencePropertyMapping extends RelationshipPropertyMapping {
     }
 
     @Override
-    protected void persistPrimary(ObjectPersistor<? extends PreparedPersistorStatement> persistor, Object value) {
+    protected void persistPrimary(ObjectPersistor<? extends PreparedPersistorStatement> persistor, Object value, boolean update) {
         throw new UnsupportedOperationException();
     }
 

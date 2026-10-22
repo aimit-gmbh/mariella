@@ -42,7 +42,7 @@ public class PrimaryInsertStatement extends InsertStatement {
                         int idx = 0;
                         for (ColumnMapping columnMapping : classMapping.getPrimaryKey().getGeneratedByDatabaseColumnMappings()) {
                             idx++;
-                            Object value = columnMapping.getUpdateColumn().getObject(row.row(), idx);
+                            Object value = columnMapping.getReadColumn().getObject(row.row(), idx);
                             ModifiableAccessor.Singleton.setValue(
                                     row.entity(),
                                     columnMapping.getPropertyDescription(),

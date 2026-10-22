@@ -95,8 +95,12 @@ public class ColumnMapping extends PhysicalPropertyMapping {
     }
 
     @Override
-    public void persistPrimary(ObjectPersistor<? extends PreparedPersistorStatement> persistor, Object value) {
-        getClassMapping().getPrimaryRow(persistor, this).setProperty(getUpdateColumn(), value);
+    public void persistPrimary(ObjectPersistor<? extends PreparedPersistorStatement> persistor, Object value, boolean update) {
+    	if(update) {
+    		getClassMapping().getPrimaryRow(persistor, this).setProperty(getUpdateColumn(), value);
+    	} else {
+    		getClassMapping().getPrimaryRow(persistor, this).setProperty(getReadColumn(), value);
+    	}
     }
 
     @Override

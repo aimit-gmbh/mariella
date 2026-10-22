@@ -80,6 +80,7 @@ public class LoaderContext {
         }
     }
 
+    @SuppressWarnings("unused")
     private boolean addToSetReferences(Object receiver, ReferencePropertyDescription rpd) {
         Set<ReferencePropertyDescription> set = setReferences.computeIfAbsent(receiver, k -> new HashSet<>());
         return set.add(rpd);

@@ -70,6 +70,7 @@ public abstract class AbstractPersistorStrategy<T extends PreparedPersistorState
     }
 
     @Override
+    @SuppressWarnings("unused")
     public void registerBatchCollectionUpdate(CollectionWithoutReferencePropertyMapping propertyMapping, Table table, T ps) {
         Map<Table, T> map = batchCollectionUpdateMap.computeIfAbsent(propertyMapping, k -> new HashMap<>());
         map.put(table, ps);

@@ -2,6 +2,7 @@ package org.mariella.persistence.persistor;
 
 import org.mariella.persistence.database.PreparedPersistorStatement;
 import org.mariella.persistence.runtime.ModificationInfo;
+import org.mariella.persistence.runtime.ModificationInfo.Status;
 
 import java.util.ArrayList;
 
@@ -29,10 +30,17 @@ public class BatchingPersistorStrategy<T extends PreparedPersistorStatement> ext
     @Override
     public StrategyResult<T> beginObjectPersistor(ObjectPersistor<T> objectPersistor) {
         if (currentObjectPersistor != null && currentObjectPersistor.getClassMapping() == objectPersistor.getClassMapping() && currentObjectPersistor.getModificationInfo().getStatus() == objectPersistor.getModificationInfo().getStatus()) {
-            if (currentObjectPersistor.getModificationInfo().getStatus() == ModificationInfo.Status.Removed || currentObjectPersistor.getModificationInfo().getStatus() == ModificationInfo.Status.New) {
+            if (currentObjectPersistor.getModificationInfo().getStatus() == ModificationInfo.Status.Removed) {
                 currentObjectPersistor = objectPersistor;
                 return null;
-            } else if (currentObjectPersistor.getModificationInfo().getModifiedProperties().equals(objectPersistor.getModificationInfo().getModifiedProperties())) {
+            } else if (currentObjectPersistor.getModificationInfo().getStatus() == Status.New) {
+            	if(currentObjectPersistor.getClassMapping().getPrimaryKey().getGeneratedByDatabaseColumns().isEmpty()) {
+            		// insert statements all look the same if no generated keys are envolved
+                    currentObjectPersistor = objectPersistor;
+                    return null;
+            	}
+            } 
+        	if (currentObjectPersistor.getModificationInfo().getModifiedProperties().equals(objectPersistor.getModificationInfo().getModifiedProperties())) {
                 currentObjectPersistor = objectPersistor;
                 return null;
             }

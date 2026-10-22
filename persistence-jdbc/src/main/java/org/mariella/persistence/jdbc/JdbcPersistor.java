@@ -37,6 +37,7 @@ public class JdbcPersistor extends AbstractPersistor<JdbcPreparedPersistorStatem
     }
 
     @Override
+    @SuppressWarnings("unused")
     public CompletableFuture<Void> generateKey(ModificationInfo modificationInfo) {
         CompletableFuture<Void> future = CompletableFuture.completedFuture(null);
         ClassMapping classMapping = getSchemaMapping().getClassMapping(modificationInfo.getObject().getClass().getName());

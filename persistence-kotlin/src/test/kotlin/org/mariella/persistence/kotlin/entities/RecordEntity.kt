@@ -12,6 +12,6 @@ class RecordEntity : TrackingSupport() {
     @get:GeneratedValue(strategy = GenerationType.AUTO)
     var id: Int? by changeSupport()
 
-    @get:Column("notification_type")
+    @get:Column(name = "notification_type")
     var type: String by changeSupport()
 }

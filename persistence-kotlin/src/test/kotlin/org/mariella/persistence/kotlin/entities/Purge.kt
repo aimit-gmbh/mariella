@@ -17,6 +17,6 @@ class Purge : Resource() {
     @get:JoinColumn(name = "requestor", referencedColumnName = "id")
     var requestor: Member? by changeSupport()
 
-    @get:Column("status")
+    @get:Column(name = "status")
     var status: String by changeSupport()
 }
